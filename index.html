@@ -24,5 +24,137 @@ nav button{background:#e60000;color:#fff;border:none;padding:8px 12px;border-rad
 .card img{width:100%;height:200px;object-fit:cover}
 .card h3{margin:8px 0;font-size:16px}
 .card p{color:#e60000;font-weight:bold}
-.card button{background:#000;color:#fff;border:none;padding:8
-         
+.card button{background:#000;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:5px;cursor:pointer}
+.admin{background:#fff3cd;border:2px dashed #e60000;padding:15px;margin:15px;border-radius:15px;display:none}
+.admin input{width:100%;padding:10px;margin:5px 0;border:1px solid #000;border-radius:10px}
+.admin button{background:#e60000;color:#fff;border:none;padding:10px 20px;border-radius:20px;margin:5px;cursor:pointer}
+.cart-bar{position:fixed;bottom:0;left:0;right:0;background:#e60000;color:#fff;padding:12px;text-align:center;font-weight:bold}
+.login{padding:20px;text-align:center;background:#f5f5f5;margin:20px;border-radius:15px}
+.login input{padding:10px;margin:5px;border:1px solid #000;border-radius:10px;width:200px}
+.login button{background:#000;color:#fff;padding:10px 20px;border:none;border-radius:20px}
+footer{background:#000;color:#fff;text-align:center;padding:20px;margin-bottom:50px}
+</style>
+</head>
+<body>
+<header>
+<h1>MOMO <span>STORE</span></h1>
+<nav>
+<button onclick="adminLogin()">👑 صاحب المحل</button>
+<button onclick="showCart()">السلة 🛒 <span id="count">0</span></button>
+</nav>
+</header>
+
+<div class="search">
+<input id="searchInput" onkeyup="search()" placeholder="ابحث عن تيشرت، بنطلون، هودي...">
+</div>
+
+<div class="video-box">
+<h2>🔥 تشكيلة الموسم الجديد - شوف الفيديو 🔥</h2>
+<video id="mainVideo" controls poster="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=800">
+<source id="videoSrc" src="https://cdn.coverr.co/videos/coverr-shopping-for-clothes-1584/1080p.mp4" type="video/mp4">
+</video>
+</div>
+
+<div class="admin" id="adminPanel">
+<h3>👑 لوحة صاحب المحل - انت بس اللي تشوفها</h3>
+<p>اضافة منتج جديد:</p>
+<input id="pName" placeholder="اسم المنتج - مثال: تيشيرت ابيض">
+<input id="pPrice" type="number" placeholder="السعر - مثال: 250">
+<input id="pImg" placeholder="لينك صورة المنتج">
+<select id="pCat" style="width:100%;padding:10px;border-radius:10px"><option value="men">رجالي</option><option value="women">حريمي</option><option value="kids">أطفالي</option></select>
+<button onclick="addProduct()">+ اضافة المنتج للكل</button>
+<hr style="margin:15px 0">
+<p>تغيير الفيديو (صاحب المحل بس):</p>
+<input id="vLink" placeholder="الصق لينك الفيديو الجديد هنا">
+<button onclick="changeVideo()">تغيير الفيديو للكل</button>
+<button onclick="closeAdmin()" style="background:#000">قفل اللوحة</button>
+</div>
+
+<div class="cats">
+<button class="active" onclick="filterCat('all',this)">الكل</button>
+<button onclick="filterCat('men',this)">رجالي</button>
+<button onclick="filterCat('women',this)">حريمي</button>
+<button onclick="filterCat('kids',this)">أطفالي</button>
+</div>
+<div class="products" id="products"></div>
+
+<div class="login">
+<h3>تسجيل دخول الزباين</h3><br>
+<input placeholder="رقم الموبايل او الايميل"><br>
+<input type="password" placeholder="كلمة السر"><br><br>
+<button onclick="alert('تم تسجيل الدخول بنجاح! اهلا بيك في MOMO')">دخول</button>
+</div>
+<footer>© 2026 MOMO STORE - كل الحقوق محفوظة | توصيل لكل المحافظات</footer>
+<div class="cart-bar" onclick="showCart()">🛒 السلة: <span id="count2">0</span> منتج - دوس هنا للطلب واتساب</div>
+
+<script>
+let defaultProducts=[
+{name:"تيشرت أبيض كلاسيك",price:250,cat:"men",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500"},
+{name:"هودي أسود",price:450,cat:"men",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500"},
+{name:"بنطلون جينز",price:550,cat:"men",img:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=500"},
+{name:"فستان أحمر",price:600,cat:"women",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500"},
+{name:"بلوزة بيضاء",price:350,cat:"women",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500"},
+{name:"جاكيت حريمي",price:750,cat:"women",img:"https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=500"},
+{name:"طقم أطفالي",price:300,cat:"kids",img:"https://images.unsplash.com/photo-1519457431-44ccd64a579b?w=500"},
+{name:"تيشرت أطفالي أحمر",price:200,cat:"kids",img:"https://images.unsplash.com/photo-1503919545889-aef636e10ad4?w=500"},
+];
+// تحميل المنتجات المحفوظة - اللي صاحب المحل ضافها تظهر للكل
+let products = JSON.parse(localStorage.getItem("momo_products") || JSON.stringify(defaultProducts));
+let savedVideo = localStorage.getItem("momo_video");
+if(savedVideo){ document.getElementById("videoSrc").src = savedVideo; document.getElementById("mainVideo").load(); }
+
+let cart=0;
+function save(){ localStorage.setItem("momo_products", JSON.stringify(products)); }
+function render(list){
+let h="";
+list.forEach((p,i)=>{
+h+=`<div class="card"><img src="${p.img}"><h3>${p.name}</h3><p>${p.price} جنيه</p><button onclick="add()">أضف للسلة</button></div>`;
+});
+document.getElementById("products").innerHTML=h;
+}
+function add(){cart++;document.getElementById("count").innerText=cart;document.getElementById("count2").innerText=cart;alert("تمت الإضافة للسلة!");}
+function filterCat(c,btn){
+document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+if(c=="all") render(products); else render(products.filter(p=>p.cat==c));
+}
+function search(){
+let v=document.getElementById("searchInput").value;
+render(products.filter(p=>p.name.includes(v)));
+}
+function showCart(){
+if(cart==0) alert("السلة فاضية، ضيف منتجات الأول");
+else alert("عندك "+cart+" منتج في السلة، للطلب ابعتلنا واتساب");
+}
+function adminLogin(){
+let pass = prompt("دخل كلمة سر صاحب المحل:");
+if(pass=="1234"){
+document.getElementById("adminPanel").style.display="block";
+alert("اهلا يا صاحب المحل! ضيف منتج او فيديو");
+window.scrollTo(0,400);
+} else { alert("كلمة السر غلط! دي لصاحب المحل بس"); }
+}
+function closeAdmin(){ document.getElementById("adminPanel").style.display="none"; }
+function addProduct(){
+let n=document.getElementById("pName").value;
+let pr=document.getElementById("pPrice").value;
+let im=document.getElementById("pImg").value;
+let ca=document.getElementById("pCat").value;
+if(!n||!pr||!im){alert("املا كل البيانات");return;}
+products.unshift({name:n,price:pr,cat:ca,img:im});
+save(); render(products);
+alert("تمت الاضافة! المنتج هيظهر لكل الزباين");
+document.getElementById("pName").value="";document.getElementById("pPrice").value="";document.getElementById("pImg").value="";
+}
+function changeVideo(){
+let v=document.getElementById("vLink").value;
+if(!v){alert("الصق لينك الفيديو");return;}
+localStorage.setItem("momo_video", v);
+document.getElementById("videoSrc").src=v;
+document.getElementById("mainVideo").load();
+alert("تم تغيير الفيديو للكل!");
+}
+render(products);
+</script>
+</body>
+         </html>
