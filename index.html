@@ -9,7 +9,7 @@
 body{background:#fdf2f0;padding-bottom:90px}
 .hero{position:relative;height:260px;overflow:hidden;border-radius:0 0 25px 25px}
 .hero video{width:100%;height:100%;object-fit:cover}
-.hero .ov{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(230,180,170,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(230,180,170,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;pointer-events:none}
 .hero h1{font-size:42px;letter-spacing:2px}
 .hero p{margin-top:6px;font-size:14px}
 .search{margin:-18px 15px 0;background:#fff3ec;border-radius:15px;padding:12px;display:flex;gap:8px;position:relative;z-index:5;box-shadow:0 5px 15px rgba(0,0,0,.08)}
@@ -21,85 +21,4 @@ body{background:#fdf2f0;padding-bottom:90px}
 .head b{font-size:20px}.head span{color:#d94f70}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
 .card{background:#fff;border-radius:18px;overflow:hidden;padding:10px;text-align:center}
-.card img{width:100%;height:170px;object-fit:cover;border-radius:12px}
-.card h4{margin:8px 0 3px;font-size:14px}
-.card .price{color:#d94f70;font-weight:bold}
-.card .sizes{font-size:11px;margin:4px 0 8px}
-.card button{background:#00b86b;color:#fff;border:0;width:100%;padding:9px;border-radius:10px;font-weight:bold}
-.whats{position:fixed;bottom:90px;right:15px;background:#25D366;color:#fff;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;box-shadow:0 5px 15px rgba(0,0,0,.3);z-index:99;text-decoration:none}
-.nav{position:fixed;bottom:10px;left:10px;right:10px;background:#fff2e9;border-radius:20px;display:flex;justify-content:space-around;padding:12px 0}
-.nav div{text-align:center;font-size:12px;color:#666}.nav .on{color:#d94f70}
-#admin{display:none;padding:15px;background:#fff}
-#admin input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:10px}
-#admin button{width:100%;padding:11px;background:#f06a8a;color:#fff;border:0;border-radius:10px;font-weight:bold;margin-top:5px}
-</style>
-</head>
-<body>
-
-<div class="hero">
-<video autoplay muted loop playsinline controls src="https://eslamessam258258-dotcom.github.io/momo-store/video.mp4"></video>
-<div class="ov"><h1>MOMO STORE</h1><p>Feminine • Elegant • New Collection 2024</p></div>
-</div>
-
-<div class="search">🔍 <input id="search" placeholder="Search dresses, blouses, abayas..." oninput="render()"></div>
-
-<div class="cats">
-<button class="active" onclick="setCat('All',this)">All</button>
-<button onclick="setCat('Dresses',this)">Dresses</button>
-<button onclick="setCat('Blouses',this)">Blouses</button>
-<button onclick="setCat('Abayas',this)">Abayas</button>
-<button onclick="setCat('Suits',this)">Suits</button>
-</div>
-
-<div class="head"><b>Best Picks</b><span>See all ›</span></div>
-<div class="grid" id="grid"></div>
-
-<a class="whats" href="https://wa.me/201000000000?text=Hi%20MOMO%20Store%20I%20want%20to%20order" target="_blank">💬</a>
-
-<div id="admin">
-<h3>👑 Owner Panel</h3>
-<input id="n" placeholder="Product Name">
-<input id="p" placeholder="Price" type="number">
-<input id="img" placeholder="Product Image Link">
-<input id="cat" placeholder="Category: Dresses / Blouses / Abayas / Suits">
-<input id="v" placeholder="New Video Link">
-<button onclick="addP()">➕ Add Product</button>
-<button onclick="changeV()">🎬 Change Video For All</button>
-</div>
-
-<div class="nav">
-<div class="on">🏠<br>Home</div><div>🛍️<br>Shop</div><div>🤍<br>Favorites</div><div>🛒<br>Cart</div><div onclick="openAdmin()">👤<br>Profile</div>
-</div>
-
-<script>
-const DB="https://momo-store-ffe81-default-rtdb.firebaseio.com";
-const WHATSAPP="201000000000";
-let all=[
-{name:"Floral Wrap Dress",price:899,cat:"Dresses",img:"https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=500",sizes:"S • M • L • XL • 2XL • 3XL"},
-{name:"Linen Puff Blouse",price:450,cat:"Blouses",img:"https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?w=500",sizes:"S • M • L • XL • 2XL • 3XL"},
-{name:"Embroidered Abaya",price:1250,cat:"Abayas",img:"https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=500",sizes:"S • M • L • XL • 2XL • 3XL"},
-{name:"Tailored Suit Set",price:1600,cat:"Suits",img:"https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=500",sizes:"S • M • L • XL • 2XL • 3XL"},
-];
-let curCat="All";
-function setCat(c,el){curCat=c;document.querySelectorAll('.cats button').forEach(b=>b.classList.remove('active'));el.classList.add('active');render();}
-function render(){
-let q=document.getElementById("search").value.toLowerCase();
-let f=all.filter(p=>(curCat=="All"||p.cat==curCat)&&p.name.toLowerCase().includes(q));
-document.getElementById("grid").innerHTML=f.map(p=>`<div class="card"><img src="${p.img}"><h4>${p.name}</h4><div class="price">${p.price} EGP</div><div class="sizes">Sizes: ${p.sizes}</div><button onclick="window.open('https://wa.me/${WHATSAPP}?text=I want ${p.name}')">🟢 Order via WhatsApp</button></div>`).join("");
-}
-async function load(){
-let r=await fetch(DB+"/products.json");let d=await r.json();
-if(d) all=Object.values(d);render();
-let rv=await fetch(DB+"/video.json");let v=await rv.json();if(v)document.querySelector("video").src=v;
-}
-function openAdmin(){let s=prompt("Password");if(s=="147369"){document.getElementById("admin").style.display="block";window.scrollTo(0,9999);}else alert("Wrong");}
-async function addP(){
-let name=document.getElementById("n").value,price=document.getElementById("p").value,img=document.getElementById("img").value,cat=document.getElementById("cat").value||"Dresses";
-if(!name||!price||!img)return alert("Complete all fields");
-await fetch(DB+"/products.json",{method:"POST",body:JSON.stringify({name,price,cat,img,sizes:"S • M • L • XL • 2XL • 3XL"})});alert("Added ✅");load();
-}
-async function changeV(){let l=document.getElementById("v").value;if(!l)return alert("Put video link");document.querySelector("video").src=l;await fetch(DB+"/video.json",{method:"PUT",body:JSON.stringify(l)});alert("Video Changed ✅");}
-load();
-</script>
-</body>
-  </html>
+.card img{width:100%;height:170px;object-fit:cover;border-radius:
