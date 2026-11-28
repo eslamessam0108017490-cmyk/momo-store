@@ -1,97 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MoMo Store 👑</title>
+<title>MOMO STORE</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial}
-body{background:#0f0f0f;color:#fff}
-.video-box{position:relative;height:55vh;overflow:hidden}
-.video-box video{width:100%;height:100%;object-fit:cover}
-.video-box .overlay{position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
-.video-box h1{font-size:42px;color:#ffd700}
-.video-box p{margin-top:10px;opacity:.9}
-.top{display:flex;justify-content:space-between;align-items:center;padding:12px 15px;background:#1a1a1a;position:sticky;top:0;z-index:10}
-.top button{background:#ffd700;border:0;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-#products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:15px}
-.card{background:#1e1e1e;border-radius:15px;overflow:hidden;padding-bottom:10px;text-align:center}
-.card img{width:100%;height:160px;object-fit:cover}
-.card h3{margin:8px 0 4px}
-.card p{color:#ffd700;font-weight:bold}
-.card button{background:#25D366;color:#fff;border:0;padding:8px 12px;border-radius:20px;margin-top:6px;cursor:pointer}
-#adminPanel{display:none;padding:15px;background:#222}
-input,textarea{width:100%;padding:10px;margin:6px 0;border-radius:10px;border:0}
-.admin-btn{background:#ffd700;border:0;padding:10px;border-radius:10px;font-weight:bold;width:100%;cursor:pointer}
-</style>
-</head>
-<body>
-
-<div class="video-box">
-  <video autoplay muted loop playsinline src="https://eslamessam258258-dotcom.github.io/momo-store/video.mp4"></video>
-  <div class="overlay">
-    <h1>MoMo Store 👑</h1>
-    <p>أفخم متجر في مصر - شحن سريع لكل المحافظات</p>
-  </div>
-</div>
-
-<div class="top">
-  <b>🛍️ منتجاتنا</b>
-  <button onclick="openAdmin()">👑 صاحب المحل</button>
-</div>
-
-<div id="products"></div>
-
-<div id="adminPanel">
-  <h3>لوحة صاحب المحل</h3>
-  <input id="pName" placeholder="اسم المنتج">
-  <input id="pPrice" placeholder="السعر" type="number">
-  <input id="pImg" placeholder="لينك صورة المنتج">
-  <input id="vLink" placeholder="لينك الفيديو الجديد">
-  <button class="admin-btn" onclick="addProduct()">➕ اضافة منتج للكل</button>
-  <button class="admin-btn" style="margin-top:8px;background:#25D366;color:#fff" onclick="changeVideo()">🎬 تغيير الفيديو للكل</button>
-</div>
-
-<script>
-const DB = "https://momo-store-ffe81-default-rtdb.firebaseio.com";
-
-async function load(){
-  let res = await fetch(DB + "/products.json");
-  let data = await res.json();
-  let box = document.getElementById("products");
-  box.innerHTML = "";
-  if(!data){ box.innerHTML = "<p style='text-align:center;padding:20px'>لسه مفيش منتجات</p>"; return; }
-  Object.values(data).forEach(p=>{
-    box.innerHTML += `<div class="card">
-      <img src="${p.img}">
-      <h3>${p.name}</h3>
-      <p>${p.price} جنيه</p>
-      <button onclick="window.open('https://wa.me/201000000000?text=عايز ${p.name}')">اطلب واتساب 📲</button>
-    </div>`;
-  });
-}
-function openAdmin(){
-  let pass = prompt("اكتب كلمة السر");
-  if(pass == "147369"){ document.getElementById("adminPanel").style.display = "block"; window.scrollTo(0, document.body.scrollHeight); }
-  else alert("كلمة السر غلط");
-}
-async function addProduct(){
-  let name = document.getElementById("pName").value;
-  let price = document.getElementById("pPrice").value;
-  let img = document.getElementById("pImg").value;
-  if(!name || !price || !img) return alert("كمل كل البيانات");
-  await fetch(DB + "/products.json", {method:"POST", body: JSON.stringify({name, price, img})});
-  alert("اتضاف ✅");
-  load();
-}
-async function changeVideo(){
-  let link = document.getElementById("vLink").value;
-  if(!link) return alert("حط لينك الفيديو");
-  document.querySelector("video").src = link;
-  await fetch(DB + "/video.json", {method:"PUT", body: JSON.stringify(link)});
-  alert("الفيديو اتغير للكل ✅");
-}
-load();
-</script>
-</body>
-  </html>
+body{background:#fdf2f0;padding-bottom:90px}
+.hero{position:relative;height:260px;overflow:hidden;border-radius:0 0 25px 25px}
+.hero video{width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.15),rgba(230,180,170,.55));display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center}
+.hero h1{font-size:42px;letter-spacing:2px}
+.hero p{margin-top:6px;font-size:14px}
+.search{margin:-18px 15px 0;background:#fff3ec;border-radius:15px;padding:12px;display:flex;gap:8px;position:relative;z-index:5;box-shadow:0 5px 15px rgba(0,0,0,.08)}
+.search input{border:0;outline:0;flex:1;background:transparent;font-size:14px}
+.cats{display:flex;gap:8px;overflow:auto;padding:15px 15px 5px}
+.cats button{border:1px solid #e8c9c0;background:#fff;padding:8px 16px;border-radius:20px;white-space:nowrap;cursor:pointer}
+.cats button.active{background:#f06a8a;color:#fff;border-color:#f06a8a}
+.head{display:flex;justify-content:space-between;padding:12px 15px}
+.head b{font-size:20px}.head span{color:#d94f70}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#fff;border-radius:18px;overflow:hidden;padding:10px;text-align:center}
+.card img{width:100%;height:170px;object-fit:cover;border-radius:12px}
+.card h
