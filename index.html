@@ -7,7 +7,7 @@
 <div class="nav"><div class="on" id="bHome" onclick="go('home')">🏠<br>الرئيسية</div><div id="bShop" onclick="go('shop')">🛍️<br>المتجر</div><div id="bFav" onclick="go('fav')">🤍<br>المفضلة</div><div id="bCart" onclick="go('cart')">🛒<br>السلة</div><div id="bMe" onclick="go('me')">👤<br>حسابي</div></div>
 <div class="overlay" id="dm" onclick="if(event.target===this)closeDm()"><div class="modal"><div class="mhead"><h3 id="dmT"></h3><button onclick="closeDm()" style="border:0;background:#f06a8a;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer">✕</button></div><div id="dmB" style="padding:14px"></div></div></div>
 <div class="overlay" id="pinM" onclick="if(event.target===this)closePin()"><div class="modal" style="max-width:340px"><div class="mhead"><h3>🔐 صاحب المحل</h3><button onclick="closePin()" style="border:0;background:#f06a8a;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer">✕</button></div><div style="padding:14px"><input id="pin" type="password" class="field" placeholder="كلمة السر 1234"><button class="add" onclick="checkPin()">دخول</button></div></div></div>
-<div class="overlay" id="adM" onclick="if(event.target===this)closeAd()"><div class="modal"><div class="mhead"><h3>⚙️ إدارة MOMO</h3><button onclick="closeAd()" style="border:0;background:#f06a8a;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer">✕</button></div><div id="adB" style="padding:14px"></div></div></div>
+<div class="overlay" id="adM" onclick="if(event.target===this)closeAd()"><div class="modal"><div class="mhead"><h3 id="adMTitle">⚙️ إدارة MOMO</h3><button onclick="closeAd()" style="border:0;background:#f06a8a;color:#fff;width:30px;height:30px;border-radius:50%;cursor:pointer">✕</button></div><div id="adB" style="padding:14px"></div></div></div>
 <div class="toast" id="toast"></div>
 
 <script type="module">
@@ -189,7 +189,7 @@
         btn.disabled = false;
         closeAd();
       }).catch(function(err) {
-        alert("خطأ: " + err.message);
+        alert("خطأ في رفع الفيديو: " + err.message);
         btn.innerText = "تحديث الفيديو 🎬";
         btn.disabled = false;
       });
@@ -203,4 +203,4 @@
     var fileInput=document.getElementById("nImgFile");
     var ct=document.getElementById("nCat").value;
     var co=document.getElementById("nCol").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
-    if(!n||!pr) return alert("اكتبي اسم الموديل والسعر الأول");
+    if(!n||!pr) return alert("اكتب
