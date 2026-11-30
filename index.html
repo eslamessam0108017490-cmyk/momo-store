@@ -40,17 +40,18 @@
   var sel={},taps=0;
 
   function col(n){
-    var clean = (n || "").trim().toLowerCase();
-    var m={
+    var c = (n||"").trim().toLowerCase();
+    var m = {
       "اسود":"#222","أسود":"#222","black":"#222",
       "ابيض":"#fff","أبيض":"#fff","white":"#fff",
       "بيج":"#e8d5b5","beige":"#e8d5b5","كشمير":"#e6c7c2",
       "وردي":"#f8a5c2","pink":"#f8a5c2","احمر":"#e74c3c","أحمر":"#e74c3c","red":"#e74c3c",
       "زيتي":"#5a6b3f","olive":"#5a6b3f","اخضر":"#2ecc71","أخضر":"#2ecc71","green":"#2ecc71",
       "موف":"#8e6bb8","purple":"#8e6bb8","بني":"#8b5a2b","brown":"#8b5a2b",
-      "نبيتي":"#7a1f2b","رمادي":"#95a5a6","gray":"#95a5a6","كحلي":"#1b2631","ازرق":"#3498db","أزرق":"#3498db","blue":"#3498db"
+      "نبيتي":"#7a1f2b","رمادي":"#95a5a6","gray":"#95a5a6","كحلي":"#1b2631","ازرق":"#3498db","أزرق":"#3498db","blue":"#3498db",
+      "نبيتى":"#7a1f2b","تريكو":"#d35400","جينز":"#3498db"
     };
-    return m[clean] || (clean.startsWith("#") ? clean : "#95a5a6");
+    return m[c] || (c.startsWith("#") ? c : "#e8d5b5");
   }
 
   function toast(t){var e=document.getElementById("toast");e.innerText=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},2000)}
@@ -217,7 +218,4 @@
     } else {
       P = JSON.parse(JSON.stringify(DEF));
       PKeys = [];
-      set(ref(db, 'products'), DEF);
-    }
-    showProducts();
-    if(d
+      set(ref(db, 'products
