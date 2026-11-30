@@ -39,7 +39,20 @@
   var favs=[];try{favs=JSON.parse(localStorage.getItem("f")||"[]")}catch(e){}
   var sel={},taps=0;
 
-  function col(n){var m={"زيتي":"#5a6b3f","اسود":"#222","بيج":"#e8d5b5","ابيض":"#fff","وردي":"#f8a5c2","موف":"#8e6bb8","بني":"#8b5a2b","نبيتي":"#7a1f2b"};return m[n]||"#ccc"}
+  function col(n){
+    var clean = (n || "").trim().toLowerCase();
+    var m={
+      "اسود":"#222","أسود":"#222","black":"#222",
+      "ابيض":"#fff","أبيض":"#fff","white":"#fff",
+      "بيج":"#e8d5b5","beige":"#e8d5b5","كشمير":"#e6c7c2",
+      "وردي":"#f8a5c2","pink":"#f8a5c2","احمر":"#e74c3c","أحمر":"#e74c3c","red":"#e74c3c",
+      "زيتي":"#5a6b3f","olive":"#5a6b3f","اخضر":"#2ecc71","أخضر":"#2ecc71","green":"#2ecc71",
+      "موف":"#8e6bb8","purple":"#8e6bb8","بني":"#8b5a2b","brown":"#8b5a2b",
+      "نبيتي":"#7a1f2b","رمادي":"#95a5a6","gray":"#95a5a6","كحلي":"#1b2631","ازرق":"#3498db","أزرق":"#3498db","blue":"#3498db"
+    };
+    return m[clean] || (clean.startsWith("#") ? clean : "#95a5a6");
+  }
+
   function toast(t){var e=document.getElementById("toast");e.innerText=t;e.classList.add("show");setTimeout(function(){e.classList.remove("show")},2000)}
 
   window.go = function(p){
@@ -59,8 +72,8 @@
   window.pick = function(el,t,i,v){sel[i+"_"+t]=v;el.parentElement.querySelectorAll(t=="c"?".color":".size").forEach(function(x){x.classList.remove("sel")});el.classList.add("sel")}
 
   function card(p,i){
-    var colors = p.colors || ["اسود","بيج"];
-    var cs=colors.map(function(c){return '<div class="color" style="background:'+col(c)+'" onclick="event.stopPropagation();pick(this,\'c\','+i+',\''+c+'\')"></div>'}).join("");
+    var colors = (p.colors && p.colors.length) ? p.colors : ["اسود","بيج"];
+    var cs=colors.map(function(c){return '<div class="color" title="'+c+'" style="background:'+col(c)+'" onclick="event.stopPropagation();pick(this,\'c\','+i+',\''+c+'\')"></div>'}).join("");
     var ss=sizes.map(function(s){return '<div class="size" onclick="event.stopPropagation();pick(this,\'s\','+i+',\''+s+'\')">'+s+'</div>'}).join("");
     var f=favs.indexOf(p.id)>-1?"❤️":"🤍";
     var stock = p.stock !== undefined ? p.stock : 10;
@@ -85,7 +98,8 @@
   window.tf = function(id){var x=favs.indexOf(id);if(x>-1)favs.splice(x,1);else favs.push(id);localStorage.setItem("f",JSON.stringify(favs));showProducts();showFav()}
   window.add = function(i){
     var p=P[i];
-    var c=sel[i+"_c"]||(p.colors?p.colors[0]:"اسود");
+    var colors = (p.colors && p.colors.length) ? p.colors : ["اسود","بيج"];
+    var c=sel[i+"_c"]||colors[0];
     var s=sel[i+"_s"]||"M";
     cart.push({name:p.name,price:p.price,c:c,s:s,img:p.img});
     localStorage.setItem("c",JSON.stringify(cart));
@@ -94,9 +108,10 @@
   }
   window.waOne = function(i){
     var p=P[i];
-    var c=sel[i+"_c"]||(p.colors?p.colors[0]:"اسود");
+    var colors = (p.colors && p.colors.length) ? p.colors : ["اسود","بيج"];
+    var c=sel[i+"_c"]||colors[0];
     var s=sel[i+"_s"]||"M";
-    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("عايزة أسأل على "+p.name+" - "+c+" - "+s+" - "+p.price+" جنيه"))
+    window.open("https://wa.me/"+WA+"?text="+encodeURIComponent("عايزة أسأل على "+p.name+" - لون: "+c+" - مقاس: "+s+" - "+p.price+" جنيه"))
   }
   window.showCart = function(){
     if(!cart.length){document.getElementById("list").innerHTML="<p style='text-align:center;padding:15px'>السلة فاضية</p>";document.getElementById("tot").innerText="";return}
@@ -120,8 +135,9 @@
   }
   window.openDm = function(i){
     var p=P[i];
+    var colors = (p.colors && p.colors.length) ? p.colors : ["اسود","بيج"];
     document.getElementById("dmT").innerText=p.name;
-    document.getElementById("dmB").innerHTML='<img src="'+p.img+'" onerror="this.onerror=null;this.src=\''+FB+'\'" style="width:100%;height:280px;object-fit:cover;border-radius:12px"><h3 style="margin:10px 0">'+p.name+'</h3><div class="price">'+p.price+' جنيه</div><p style="font-size:13px;color:#555;margin:8px 0">'+(p.desc||"")+'</p><button class="add" style="margin-top:10px;padding:11px" onclick="add('+i+');closeDm()">🛒 اضف للسلة</button>';
+    document.getElementById("dmB").innerHTML='<img src="'+p.img+'" onerror="this.onerror=null;this.src=\''+FB+'\'" style="width:100%;height:280px;object-fit:cover;border-radius:12px"><h3 style="margin:10px 0">'+p.name+'</h3><div class="price">'+p.price+' جنيه</div><p style="font-size:13px;color:#555;margin:8px 0">'+(p.desc||"")+'</p><div style="font-size:12px;margin-top:8px"><b>الألوان المتوفرة:</b> '+colors.join(" - ")+'</div><button class="add" style="margin-top:10px;padding:11px" onclick="add('+i+');closeDm()">🛒 اضف للسلة</button>';
     document.getElementById("dm").classList.add("open")
   }
   window.closeDm = function(){document.getElementById("dm").classList.remove("open")}
@@ -142,7 +158,7 @@
       '<input id="nPrice" type="number" class="field" placeholder="السعر">' +
       '<input id="nImgFile" type="file" accept="image/*" class="field">' +
       '<select id="nCat" class="field"><option>فساتين</option><option>جواكت</option><option>جينز</option><option>بلوزات</option><option>عبايات وسوت</option></select>' +
-      '<input id="nCol" class="field" placeholder="الوان: اسود,بيج">' +
+      '<input id="nCol" class="field" placeholder="الألوان مفصولة بفاصلة (مثال: اسود, احمر, اخضر)">' +
       '<button id="btnAdd" class="add" onclick="addNewProduct()">إضافة الموديل ✅</button>' +
       '<hr style="margin:12px 0">' +
       '<b>الموديلات الحالية ('+P.length+')</b>' +
@@ -167,14 +183,15 @@
     var pr = parseInt(document.getElementById("nPrice").value||0);
     var f = document.getElementById("nImgFile").files[0];
     var ct = document.getElementById("nCat").value;
-    var co = document.getElementById("nCol").value.split(",").map(function(s){return s.trim()}).filter(Boolean);
+    var rawCol = document.getElementById("nCol").value;
+    var co = rawCol ? rawCol.split(",").map(function(s){return s.trim()}).filter(Boolean) : ["اسود","بيج"];
     if(!n || !pr || !f) return alert("اكتبي الاسم والسعر واختاري الصورة");
     var r = new FileReader();
     r.onload = function(e){
       var imgVal = e.target.result;
       push(ref(db, 'products'), {
         id: Date.now(), name: n, price: pr, old: pr+200, cat: ct,
-        img: imgVal, stock: 10, colors: co.length?co:["اسود","بيج"], desc: n
+        img: imgVal, stock: 10, colors: co, desc: n
       }).then(function(){
         toast("تمت الإضافة بنجاح ✅");
         closeAd();
@@ -203,11 +220,4 @@
       set(ref(db, 'products'), DEF);
     }
     showProducts();
-    if(document.getElementById("shop").classList.contains("show")) showShop();
-    if(document.getElementById("fav").classList.contains("show")) showFav();
-    if(document.getElementById("adM").classList.contains("open")) renderAd();
-  });
-
-  showProducts();
-  document.getElementById("count").innerText = cart.length;
-</script></body></html>
+    if(d
